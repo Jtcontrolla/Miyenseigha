@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*.local
+.claude
+AGENTS.md
+CLAUDE.md
+*.tsbuildinfo
+next-env.d.ts
+
+# Raw source images downloaded from your sites (large; optimized copies live in public/assets)
+assets/downloaded
