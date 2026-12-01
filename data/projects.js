@@ -29,6 +29,19 @@ const behance = (id, slug) => `https://www.behance.net/gallery/${id}/${slug}`;
 export const projects = [
   // ── Featured on the homepage ────────────────────────────
   {
+    slug: 'vital-decor',
+    title: 'Vital Decor DC — Luxury Interiors',
+    category: 'software',
+    type: 'Website · Interior design & architecture studio',
+    description:
+      'A cinematic website for a luxury interior design studio in Washington, DC — a scroll-driven residence walkthrough, project showcases with structure and finish details, services and an inspiration library.',
+    contribution: 'Design & development',
+    stack: [],
+    image: img('vital-decor', 1440, 900, 'Vital Decor website hero — Spaces That Inspire, Living That Transforms, over a covered terrace'),
+    url: 'https://vital-decor.vercel.app/',
+    featured: true,
+  },
+  {
     slug: 'coca-cola-cinematic',
     title: 'Coca-Cola — Cinematic Experience',
     category: 'software',
@@ -55,6 +68,30 @@ export const projects = [
     featured: true,
   },
 
+  {
+    slug: 'lumora-dental',
+    title: 'Lumora Dental — Modern Dentistry',
+    category: 'software',
+    type: 'Website · Dental clinic',
+    description:
+      'A calm, patient-focused website for a contemporary dental clinic — preventive, cosmetic and restorative services, the care team, live appointment availability and online booking.',
+    contribution: 'Design & development',
+    stack: [],
+    image: img('lumora-dental', 1440, 900, 'Lumora Dental website hero — Your Smile Deserves Exceptional Care'),
+    url: 'https://lumora-dental-phi.vercel.app/',
+  },
+  {
+    slug: 'bulwark',
+    title: 'Bulwark Roofing — Engineered Above',
+    category: 'software',
+    type: 'Website · Roofing & architectural solutions',
+    description:
+      'A premium website for a roofing company — an aerial “scroll to fly over the estate” sequence, roofing systems and applications, project showcases and estimate requests.',
+    contribution: 'Design & development',
+    stack: ['WebGL'],
+    image: img('bulwark', 1440, 900, 'Bulwark Roofing website hero — Engineered Above, Built to Endure, over an aerial view of hillside homes'),
+    url: 'https://bulwark-eta.vercel.app/',
+  },
   {
     slug: 'tomi-juice',
     title: 'Tomi Juice — Sparkling Drinks',
@@ -249,17 +286,7 @@ export const projects = [
   },
 
   // ── Websites & software ─────────────────────────────────
-  {
-    slug: 'fitclub',
-    title: 'FitClub Website',
-    category: 'software',
-    type: 'Website · React',
-    description: 'A fitness club website built with React.js and pure CSS.',
-    contribution: 'Frontend development',
-    stack: ['React', 'CSS'],
-    image: img('fitclub', 1500, 887, 'FitClub fitness website'),
-    url: 'https://jtcontrolla.github.io/FitnessClub',
-  },
+
   {
     slug: 'nomi',
     title: 'Nomi Hotel Website',
