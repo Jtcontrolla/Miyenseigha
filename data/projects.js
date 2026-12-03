@@ -42,6 +42,19 @@ export const projects = [
     featured: true,
   },
   {
+    slug: 'dento',
+    title: 'DENTO — Everyday Care',
+    category: 'software',
+    type: 'Website · Oral-care brand & shop',
+    description:
+      'A cinematic brand site for DENTO Daily Care Toothpaste — an underwater-calm hero film, the signature product, ingredients, brand story and journal, with a shop built around the everyday ritual.',
+    contribution: 'Design & development',
+    stack: [],
+    image: img('dento', 1440, 900, 'DENTO website hero — Freshness, reimagined, over a deep blue water scene'),
+    url: 'https://dento-lemon.vercel.app/',
+    featured: true,
+  },
+  {
     slug: 'coca-cola-cinematic',
     title: 'Coca-Cola — Cinematic Experience',
     category: 'software',

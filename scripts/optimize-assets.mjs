@@ -44,6 +44,7 @@ const MAP = [
   ['downloaded/portfolio/vital-decor.png', 'projects/vital-decor.webp', 1440],
   ['downloaded/portfolio/lumora-dental.png', 'projects/lumora-dental.webp', 1440],
   ['downloaded/portfolio/bulwark.png', 'projects/bulwark.webp', 1440],
+  ['downloaded/portfolio/dento.png', 'projects/dento.webp', 1440],
   ['downloaded/portfolio/Italian.jpg', 'projects/restaurant-italian.webp', 1440],
   ['downloaded/portfolio/Dominos.png', 'projects/dominos.webp', 1400],
   ['downloaded/portfolio/Case Study orbit.jpeg', 'projects/orbitrides.webp', 1440],
