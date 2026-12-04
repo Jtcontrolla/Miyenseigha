@@ -6,6 +6,7 @@ import { assets } from './assets';
 // Fields
 //   slug, title, category (see `categories`), type, description, contribution, stack[]
 //   image      → { src, w, h, alt } (put new screenshots in /public/assets/projects)
+//   imageMobile → optional portrait cover shown on phones instead of `image`
 //   mockup     → optional CSS mock when no screenshot exists: 'dashboard' | 'ecommerce' | 'saas' | 'mobile' | 'brand' | 'ai' | 'tool'
 //   gallery[]  → extra images for the case-study view
 //   url        → live / Behance / GitHub link (null hides the button); urlLabel overrides the button text
@@ -37,7 +38,8 @@ export const projects = [
       'A cinematic website for a luxury interior design studio in Washington, DC — a scroll-driven residence walkthrough, project showcases with structure and finish details, services and an inspiration library.',
     contribution: 'Design & development',
     stack: [],
-    image: img('vital-decor', 1440, 900, 'Vital Decor website hero — Spaces That Inspire, Living That Transforms, over a covered terrace'),
+    image: img('vital-decor-cover', 1600, 900, 'Vital Decor website presentation — desktop, laptop and phone views'),
+    imageMobile: img('vital-decor-cover-mobile', 900, 1183, 'Vital Decor website presentation — desktop, laptop and phone views'),
     url: 'https://vital-decor.vercel.app/',
     featured: true,
   },
@@ -50,7 +52,8 @@ export const projects = [
       'A cinematic brand site for DENTO Daily Care Toothpaste — an underwater-calm hero film, the signature product, ingredients, brand story and journal, with a shop built around the everyday ritual.',
     contribution: 'Design & development',
     stack: [],
-    image: img('dento', 1440, 900, 'DENTO website hero — Freshness, reimagined, over a deep blue water scene'),
+    image: img('dento-cover', 1600, 900, 'DENTO website presentation — desktop, laptop and phone views'),
+    imageMobile: img('dento-cover-mobile', 900, 1183, 'DENTO website presentation — desktop, laptop and phone views'),
     url: 'https://dento-lemon.vercel.app/',
     featured: true,
   },
@@ -63,7 +66,8 @@ export const projects = [
       'A cinematic, interactive 3D campaign experience celebrating Coca-Cola’s bottles, cans and varieties — scroll-driven film moments, a night-time campaign district, and bottles that turn to follow your pointer.',
     contribution: 'Design & development',
     stack: ['WebGL'],
-    image: img('coca-cola', 1440, 900, 'Coca-Cola cinematic experience — Open Happiness hero with a bottle in front of the logo'),
+    image: img('coca-cola-cinematic-cover', 1600, 900, 'Coca-Cola website presentation — desktop, laptop and phone views'),
+    imageMobile: img('coca-cola-cinematic-cover-mobile', 900, 1183, 'Coca-Cola website presentation — desktop, laptop and phone views'),
     url: 'https://coca-cola-cinematic-experience.vercel.app/',
     featured: true,
   },
@@ -76,7 +80,8 @@ export const projects = [
       'A cinematic website for a premium greenery, landscaping and lawn-care company — an aerial “scroll to fly” approach, a living-world showcase, and services from turf supply to installation and long-term care.',
     contribution: 'Design & development',
     stack: ['WebGL'],
-    image: img('evergrove', 1440, 900, 'EVERGROVE website hero — aerial view of an estate with the headline Where nature meets design'),
+    image: img('evergrove-cover', 1600, 900, 'EVERGROVE website presentation — desktop, laptop and phone views'),
+    imageMobile: img('evergrove-cover-mobile', 900, 1183, 'EVERGROVE website presentation — desktop, laptop and phone views'),
     url: 'https://evergrove-website.vercel.app/',
     featured: true,
   },
@@ -102,7 +107,8 @@ export const projects = [
       'A premium website for a roofing company — an aerial “scroll to fly over the estate” sequence, roofing systems and applications, project showcases and estimate requests.',
     contribution: 'Design & development',
     stack: ['WebGL'],
-    image: img('bulwark', 1440, 900, 'Bulwark Roofing website hero — Engineered Above, Built to Endure, over an aerial view of hillside homes'),
+    image: img('bulwark-cover', 1600, 900, 'Bulwark website presentation — desktop, laptop and phone views'),
+    imageMobile: img('bulwark-cover-mobile', 900, 1183, 'Bulwark website presentation — desktop, laptop and phone views'),
     url: 'https://bulwark-eta.vercel.app/',
   },
   {

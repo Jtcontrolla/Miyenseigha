@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { categories, linkLabel } from '@/data/projects';
 import { useLenis } from '@/components/providers/SmoothScroll';
-import ProjectVisual from '@/components/ui/ProjectVisual';
+import ProjectVisual, { coverAspect } from '@/components/ui/ProjectVisual';
 
 // Case-study view as an accessible dialog: Esc closes, focus is trapped and restored,
 // background scrolling stops. The URL holds ?project=slug, so it can be shared.
@@ -65,7 +65,7 @@ export default function ProjectModal({ project, onClose }) {
             </button>
 
             <div className="-mt-[3.75rem] p-5 md:p-10">
-              <ProjectVisual project={project} className="aspect-[16/9] w-full rounded-lg" sizes="(max-width: 1200px) 100vw, 1100px" />
+              <ProjectVisual project={project} className={`${coverAspect(project, 'aspect-[16/9]')} w-full rounded-lg`} sizes="(max-width: 1200px) 100vw, 1100px" />
 
               <div className="mt-10 grid gap-10 md:grid-cols-12">
                 <div className="md:col-span-7">

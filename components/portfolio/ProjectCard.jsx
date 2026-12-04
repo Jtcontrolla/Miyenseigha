@@ -1,7 +1,7 @@
 'use client';
 import { ArrowUpRight } from 'lucide-react';
 import { categories } from '@/data/projects';
-import ProjectVisual from '@/components/ui/ProjectVisual';
+import ProjectVisual, { coverAspect } from '@/components/ui/ProjectVisual';
 
 const label = (id) => categories.find((c) => c.id === id)?.label;
 
@@ -9,7 +9,7 @@ export default function ProjectCard({ project: p, onOpen }) {
   return (
     <article className="group">
       <button type="button" onClick={onOpen} className="block w-full text-left" aria-label={`Open ${p.title}`}>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[4px]">
+        <div className={`relative ${coverAspect(p)} overflow-hidden rounded-[4px]`}>
           <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-out)] group-hover:scale-[1.04]">
             <ProjectVisual project={p} className="h-full w-full" sizes="(max-width: 768px) 100vw, 46vw" />
           </div>

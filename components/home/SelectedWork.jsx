@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { featuredProjects, linkLabel } from '@/data/projects';
-import ProjectVisual from '@/components/ui/ProjectVisual';
+import ProjectVisual, { coverAspect } from '@/components/ui/ProjectVisual';
 import RevealText from '@/components/ui/RevealText';
 
 // Desktop: the section pins and the reel travels horizontally with scroll; each card's image
@@ -62,7 +62,7 @@ export default function SelectedWork() {
           {featuredProjects.map((p, i) => (
             <article key={p.slug} className="group lg:w-[min(58vw,860px)] lg:shrink-0">
               <Link href={`/portfolio?project=${p.slug}`} className="block" aria-label={`${p.title} — view project`}>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[4px]">
+                <div className={`relative ${coverAspect(p, 'aspect-[16/10]')} overflow-hidden rounded-[4px]`}>
                   <div data-drift className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-out)] group-hover:scale-[1.03]">
                     <ProjectVisual project={p} className="h-full w-full" sizes="(max-width: 1024px) 100vw, 58vw" />
                   </div>
