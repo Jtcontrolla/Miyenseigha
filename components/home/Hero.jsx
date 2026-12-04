@@ -48,11 +48,12 @@ const SLIDES = [
 ];
 
 const CHIPS = [
-  // pos = tablet/desktop placement (md+); mobilePos = phone placement, beside the portrait (omit to hide on phones)
-  { icon: siFigma, name: 'Figma', pos: 'md:left-[25%] md:right-auto md:top-[30%]', mobilePos: 'left-[5%] top-[50%]', z: 120, d: '6s', delay: '0s' },
-  { icon: siReact, name: 'React', pos: 'md:right-[24%] md:left-auto md:top-[26%]', mobilePos: 'right-[5%] top-[44%]', z: 150, d: '7s', delay: '-2s' },
-  { icon: siNextdotjs, name: 'Next.js', pos: 'md:block md:left-[29%] md:top-[62%]', z: 90, d: '5.5s', delay: '-1s' },
-  { icon: siClaude, name: 'Claude', pos: 'md:block md:right-[28%] md:top-[58%]', z: 110, d: '6.5s', delay: '-3s' },
+  // Desktop/tablet (pos): kept just outside the portrait, clear of the copy columns.
+  // Phones (mobilePos): two either side of the head, two either side of the shoulders.
+  { icon: siFigma, name: 'Figma', pos: 'md:left-[30%] md:right-auto md:top-[28%]', mobilePos: 'left-[4%] top-[46%]', z: 120, d: '6s', delay: '0s' },
+  { icon: siReact, name: 'React', pos: 'md:right-[30%] md:left-auto md:top-[24%]', mobilePos: 'right-[4%] top-[42%]', z: 150, d: '7s', delay: '-2s' },
+  { icon: siNextdotjs, name: 'Next.js', pos: 'md:left-[27%] md:right-auto md:top-[60%]', mobilePos: 'left-[2%] top-[66%]', z: 90, d: '5.5s', delay: '-1s' },
+  { icon: siClaude, name: 'Claude', pos: 'md:right-[27%] md:left-auto md:top-[56%]', mobilePos: 'right-[2%] top-[62%]', z: 110, d: '6.5s', delay: '-3s' },
 ];
 
 const AUTOPLAY_MS = 6500;
@@ -242,7 +243,7 @@ export default function Hero() {
                 </div>
 
                 {/* Layer 1 — giant word, cut off by the bottom of the stage */}
-                <div className="absolute inset-0 overflow-hidden rounded-[inherit]" data-z style={{ '--z': '20px' }}>
+                <div className="absolute inset-0 overflow-hidden rounded-[inherit]" data-z style={{ '--z': '0px' }}>
                   <div aria-hidden className="font-poster absolute inset-x-0 -bottom-[3.5cqw] flex justify-center overflow-hidden whitespace-nowrap text-[24cqw] leading-[0.9] text-bone md:text-[19.5cqw]">
                     <AnimatePresence mode="popLayout" initial={false} custom={dir}>
                       <motion.span key={slide.word} className="flex">
@@ -263,11 +264,11 @@ export default function Hero() {
                 </div>
 
                 {/* Soft floor shadow under the portrait */}
-                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-[30%] w-[70%] rounded-[50%] bg-[radial-gradient(50%_50%_at_50%_100%,rgba(0,0,0,.55),transparent)]" data-z style={{ '--z': '40px' }} />
+                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-[30%] w-[70%] rounded-[50%] bg-[radial-gradient(50%_50%_at_50%_100%,rgba(0,0,0,.55),transparent)]" data-z style={{ '--z': '0px' }} />
 
-                {/* Layer 2 — portrait, standing in front of the word. Lifted 2.2% so that, after the
-                    70px depth scales it up, its bottom edge lands flush with the stage. */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto w-[74%] sm:w-[62%] md:bottom-[2.2%] md:w-[46%] lg:w-[44%]" data-z style={{ '--z': '70px' }}>
+                {/* Layer 2 — portrait, standing in front of the word. Word, shadow and portrait share the
+                    card plane so the portrait stays flush with the word at any tilt. */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto w-[74%] sm:w-[62%] md:w-[46%] lg:w-[44%]" data-z style={{ '--z': '0px' }}>
                   <div data-rise data-hide className="invisible">
                     <Image
                       src={assets.personal.cutout.src}
