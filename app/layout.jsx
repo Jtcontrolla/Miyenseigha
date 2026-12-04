@@ -6,10 +6,10 @@ import Footer from '@/components/layout/Footer';
 import CursorLens from '@/components/ui/CursorLens';
 import { profile } from '@/data/site';
 
-const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap', weight: ['300', '400', '500', '600', '700'] });
+const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap', weight: ['400', '500', '600'] });
 // Condensed poster face, used only for the giant hero words.
 const poster = Anton({ subsets: ['latin'], variable: '--font-poster', display: 'swap', weight: '400' });
-const serif = Instrument_Serif({ subsets: ['latin'], variable: '--font-serif-ed', display: 'swap', weight: '400', style: ['normal', 'italic'] });
+const serif = Instrument_Serif({ subsets: ['latin'], variable: '--font-serif-ed', display: 'swap', weight: '400', style: ['normal'] });
 
 export const metadata = {
   metadataBase: new URL('https://miyenseigha.com'), // TODO: set the production domain

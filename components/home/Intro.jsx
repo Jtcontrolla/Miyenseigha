@@ -4,22 +4,16 @@ import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { useLenis } from '@/components/providers/SmoothScroll';
 
 // Cinematic loader + “intro done” signal for the hero.
-// Shown once per browser session, never for reduced-motion users, and capped at ~2.2s.
+// Shown on every full page load of the homepage (not for reduced-motion users), ~0.9–1.8s.
 const IntroContext = createContext(true);
 export const useIntroDone = () => useContext(IntroContext);
-
-const KEY = 'miy-intro-seen';
 
 export function IntroProvider({ children }) {
   const [state, setState] = useState('pending'); // pending | loading | done
   const lenis = useLenis();
 
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(KEY) === '1';
-    } catch {}
-    setState(seen || prefersReducedMotion() ? 'done' : 'loading');
+    setState(prefersReducedMotion() ? 'done' : 'loading');
   }, []);
 
   useEffect(() => {
@@ -27,12 +21,7 @@ export function IntroProvider({ children }) {
     if (state === 'done') lenis?.start();
   }, [state, lenis]);
 
-  const finish = () => {
-    try {
-      sessionStorage.setItem(KEY, '1');
-    } catch {}
-    setState('done');
-  };
+  const finish = () => setState('done');
 
   return (
     <IntroContext.Provider value={state === 'done'}>
@@ -52,8 +41,8 @@ function Loader({ onDone, active }) {
       const counter = { v: 0 };
       const letters = root.current.querySelectorAll('[data-l]');
       const ready = Promise.race([
-        Promise.all([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1100))]),
-        new Promise((r) => setTimeout(r, 2200)),
+        Promise.all([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 900))]),
+        new Promise((r) => setTimeout(r, 1800)),
       ]);
 
       const tl = gsap.timeline();

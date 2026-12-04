@@ -1,6 +1,7 @@
 // Personal profile, navigation, socials and contact details.
 // Facts below come from the supplied social-profile screenshots.
 // Anything marked TODO still needs to be supplied — it is hidden on the site until it is.
+import cv from './cv.generated.json';
 
 export const profile = {
   brand: 'MIYENSEIGHA',
@@ -11,8 +12,8 @@ export const profile = {
   headline: 'Designing. Engineering. Building what’s next.',
   intro:
     'I’m a multidisciplinary creative and technology professional. I design and build digital products, start companies, and teach people to do the same.',
-  // CV (PDF), hosted with the site. To update: replace public/cv/Timothy-Miyenseigha-CV.pdf.
-  cvUrl: '/cv/Timothy-Miyenseigha-CV.pdf',
+  // CV (PDF): keep it in assets/cv. scripts/copy-cv.mjs publishes it on every dev/build.
+  cvUrl: cv.url,
   // Taken from the published bios: “Building Technology, Transforming Minds”.
   motto: 'Building technology. Transforming minds.',
   bio: [

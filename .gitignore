@@ -13,3 +13,7 @@ assets/downloaded
 
 .vercel
 .env*
+
+# Generated from assets/cv by scripts/copy-cv.mjs
+public/cv
+data/cv.generated.json
