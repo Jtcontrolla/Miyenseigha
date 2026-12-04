@@ -1,6 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import Link from 'next/link';
+import { Download } from 'lucide-react';
 import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { assets } from '@/data/assets';
 import { profile } from '@/data/site';
@@ -63,9 +64,17 @@ export default function PersonalIntro() {
             ))}
           </ul>
 
-          <Link href="/founder" className="link-u mt-12 self-start text-lg text-bone">
-            Read the founder story
-          </Link>
+          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link href="/founder" className="link-u text-lg text-bone">
+              Read the founder story
+            </Link>
+            {profile.cvUrl && (
+              <a href={profile.cvUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line h-10 px-4 text-sm">
+                <Download className="size-4" strokeWidth={1.75} aria-hidden />
+                Grab my CV
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </section>

@@ -74,6 +74,37 @@ function Controls({ index, go, className = '' }) {
   );
 }
 
+// The giant slide word, cut off by the bottom of the stage. Rendered twice with identical
+// size, position and motion: solid behind the portrait, and `outline` (stroke only) in front of it.
+function BigWord({ word, letters, dir, outline = false }) {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" data-z style={{ '--z': '0px' }}>
+      <div
+        aria-hidden
+        className={`font-poster absolute inset-x-0 -bottom-[3.5cqw] flex justify-center overflow-hidden whitespace-nowrap text-[24cqw] leading-[0.9] md:text-[19.5cqw] ${
+          outline ? 'text-transparent [-webkit-text-stroke:max(1.5px,0.17cqw)_rgba(237,235,230,1)]' : 'text-bone'
+        }`}
+      >
+        <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+          <motion.span key={word} className="flex">
+            {letters.map((c, i) => (
+              <motion.span
+                key={i}
+                className="inline-block"
+                initial={{ y: '105%' }}
+                animate={{ y: 0, transition: { delay: 0.1 + i * 0.035, duration: 0.9, ease: [0.22, 1, 0.36, 1] } }}
+                exit={{ y: '-105%', transition: { delay: i * 0.02, duration: 0.5, ease: [0.76, 0, 0.24, 1] } }}
+              >
+                {c}
+              </motion.span>
+            ))}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
 // Progress bars that double as slide tabs; the active one fills over the autoplay interval.
 function SlideTabs({ index, goTo, running }) {
   return (
@@ -242,26 +273,8 @@ export default function Hero() {
                   <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_40%,rgba(5,5,6,.55))]" />
                 </div>
 
-                {/* Layer 1 — giant word, cut off by the bottom of the stage */}
-                <div className="absolute inset-0 overflow-hidden rounded-[inherit]" data-z style={{ '--z': '0px' }}>
-                  <div aria-hidden className="font-poster absolute inset-x-0 -bottom-[3.5cqw] flex justify-center overflow-hidden whitespace-nowrap text-[24cqw] leading-[0.9] text-bone md:text-[19.5cqw]">
-                    <AnimatePresence mode="popLayout" initial={false} custom={dir}>
-                      <motion.span key={slide.word} className="flex">
-                        {letters.map((c, i) => (
-                          <motion.span
-                            key={i}
-                            className="inline-block"
-                            initial={{ y: '105%' }}
-                            animate={{ y: 0, transition: { delay: 0.1 + i * 0.035, duration: 0.9, ease: [0.22, 1, 0.36, 1] } }}
-                            exit={{ y: '-105%', transition: { delay: i * 0.02, duration: 0.5, ease: [0.76, 0, 0.24, 1] } }}
-                          >
-                            {c}
-                          </motion.span>
-                        ))}
-                      </motion.span>
-                    </AnimatePresence>
-                  </div>
-                </div>
+                {/* Layer 1 — giant word, solid, behind the portrait */}
+                <BigWord word={slide.word} letters={letters} dir={dir} />
 
                 {/* Soft floor shadow under the portrait */}
                 <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-[30%] w-[70%] rounded-[50%] bg-[radial-gradient(50%_50%_at_50%_100%,rgba(0,0,0,.55),transparent)]" data-z style={{ '--z': '0px' }} />
@@ -281,6 +294,10 @@ export default function Hero() {
                     />
                   </div>
                 </div>
+
+                {/* The same word again, outline only, in front of the portrait: off the body it sits on
+                    top of the solid letters; across the body only the outline shows. */}
+                <BigWord word={slide.word} letters={letters} dir={dir} outline />
 
                 {/* Spaced name over the word, in front of the portrait (as in a poster credit) */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-[calc(20cqw)] text-center md:bottom-[calc(16.5cqw)]" data-z style={{ '--z': '90px' }}>

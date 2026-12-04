@@ -11,6 +11,8 @@ export const profile = {
   headline: 'Designing. Engineering. Building what’s next.',
   intro:
     'I’m a multidisciplinary creative and technology professional. I design and build digital products, start companies, and teach people to do the same.',
+  // CV (PDF) — currently the one linked from the previous portfolio. Replace with a newer file anytime.
+  cvUrl: 'https://jtcontrolla.github.io/Portfolio/images/Timothy-Jacob%20Miyenseigha%20CV.pdf',
   // Taken from the published bios: “Building Technology, Transforming Minds”.
   motto: 'Building technology. Transforming minds.',
   bio: [
