@@ -2,6 +2,14 @@
 // screenshots, with the on-screen text transcribed as titles.
 // TODO: add direct post URLs (`url`) to link each video individually.
 
+// Latest Instagram reels — shown on the homepage “Notes from the desk” as official Instagram
+// embeds. Newest first. To update: paste the reel's short code (the part after /reel/).
+export const instagramProfile = 'https://www.instagram.com/miyenseigha/';
+export const reels = ['DggZmdFsnkV', 'DgexrPnuPO_', 'DgcJ4Tzo8IS', 'DgbGZEgoEPG', 'DgZeC8hIBCA', 'DgW6zBJo2E1'].map((code) => ({
+  code,
+  url: `https://www.instagram.com/reel/${code}/`,
+}));
+
 export const contentPieces = [
   { id: 'sites-pt1', title: '5 Cool Sites for UI/UX Designers & Vibe Coders — Part 1', kind: 'Design & development', src: '/assets/content/sites-pt1.webp', url: null },
   { id: 'ai-accelerates', title: 'AI can accelerate design and development. It can also accelerate bad decisions.', kind: 'Technology commentary', src: '/assets/content/ai-accelerates.webp', url: null },
