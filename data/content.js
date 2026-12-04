@@ -2,13 +2,31 @@
 // screenshots, with the on-screen text transcribed as titles.
 // TODO: add direct post URLs (`url`) to link each video individually.
 
-// Latest Instagram reels — shown on the homepage “Notes from the desk” as official Instagram
-// embeds. Newest first. To update: paste the reel's short code (the part after /reel/).
-export const instagramProfile = 'https://www.instagram.com/miyenseigha/';
-export const reels = ['DggZmdFsnkV', 'DgexrPnuPO_', 'DgcJ4Tzo8IS', 'DgbGZEgoEPG', 'DgZeC8hIBCA', 'DgW6zBJo2E1'].map((code) => ({
-  code,
-  url: `https://www.instagram.com/reel/${code}/`,
-}));
+// Latest posts — the homepage “Notes from the desk”, newest first. Covers are captured from the
+// TikTok profile (@miyenseigha) and saved in /public/assets/content.
+// To add one: drop a portrait cover in /public/assets/content and add an entry at the top.
+// `platform` can be any network (TikTok, Instagram, X, LinkedIn…); it's shown on the card.
+export const profiles = [
+  { label: 'TikTok', url: 'https://www.tiktok.com/@miyenseigha' },
+  { label: 'Instagram', url: 'https://www.instagram.com/miyenseigha/' },
+];
+
+const tiktok = (id, caption) => ({
+  id,
+  platform: 'TikTok',
+  url: `https://www.tiktok.com/@miyenseigha/video/${id}`,
+  cover: `/assets/content/tiktok-${id}.webp`,
+  caption,
+});
+
+export const latestPosts = [
+  tiktok('7715237470413081863', 'Built this for a client. $2,300 well spent? Drop your business website ideas in the comments.'),
+  tiktok('7715004920792894728', 'Using AI to build software doesn’t mean skipping the fundamentals — five documents that make vibe-coding projects structured and professional.'),
+  tiktok('7714864262816075015', 'We don’t fold. We build.'),
+  tiktok('7714630111311449362', 'Relying solely on traditional graphic design is becoming a major career risk. My advice to fellow designers.'),
+  tiktok('7714473668906372359', 'Designed and built with Claude Opus 5.5, Higgsfield and GetLayer — a premium, interactive web experience.'),
+  tiktok('7714238664095878407', 'Technology keeps evolving, and so do the threats. Cybersecurity is one field worth paying attention to.'),
+];
 
 export const contentPieces = [
   { id: 'sites-pt1', title: '5 Cool Sites for UI/UX Designers & Vibe Coders — Part 1', kind: 'Design & development', src: '/assets/content/sites-pt1.webp', url: null },
