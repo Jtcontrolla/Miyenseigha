@@ -69,7 +69,7 @@ export default function PersonalIntro() {
               Read the founder story
             </Link>
             {profile.cvUrl && (
-              <a href={profile.cvUrl} download="Timothy-Miyenseigha-CV.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-line h-10 px-4 text-sm">
+              <a href={profile.cvUrl} download="Miyenseighaa-CV.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-line h-10 px-4 text-sm">
                 <Download className="size-4" strokeWidth={1.75} aria-hidden />
                 Grab my CV
               </a>
